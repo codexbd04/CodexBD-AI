@@ -76,6 +76,12 @@ BANNER_ART = """\
 """
 
 
+def clear_screen_full() -> None:
+    sys.stdout.write("\033[3J\033[H\033[2J")
+    sys.stdout.flush()
+    console.clear()
+
+
 def load_saved_config() -> Dict[str, str]:
     if CONFIG_FILE.exists():
         try:
@@ -153,7 +159,7 @@ def get_prompt_text() -> str:
 
 def run_setup_wizard(current: Optional[Dict[str, str]] = None) -> Dict[str, str]:
     cur = current or resolve_settings()
-    console.clear()
+    clear_screen_full()
     console.print(Text(NEURAL_ART, style="bold bright_cyan"), justify="center")
     console.print(Text(BANNER_ART, style="bold bright_green"), justify="center")
 
@@ -195,7 +201,7 @@ def run_setup_wizard(current: Optional[Dict[str, str]] = None) -> Dict[str, str]
 
 
 def render_portal(cfg: Dict[str, str]) -> None:
-    console.clear()
+    clear_screen_full()
     console.print(Text(NEURAL_ART, style="bold bright_cyan"), justify="center")
     console.print(Text(BANNER_ART, style="bold bright_green"), justify="center")
 
