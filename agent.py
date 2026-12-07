@@ -1,5 +1,3 @@
-rm -f setup.md SETUP.md
-cat << 'EOF' > agent.py
 import json
 import os
 import subprocess
