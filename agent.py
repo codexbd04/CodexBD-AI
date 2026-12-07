@@ -1,4 +1,3 @@
-cd ~/CodexBD-AI
 rm -f setup.md SETUP.md
 cat << 'EOF' > agent.py
 import json
