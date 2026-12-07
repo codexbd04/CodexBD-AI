@@ -70,7 +70,7 @@ pkg install -y python git
 
 ```bash
 cd ~
-git clone https://github.com/codex1971/CodexBD-AI.git
+git clone https://github.com/codexbd04/CodexBD-AI.git
 cd CodexBD-AI
 ```
 
