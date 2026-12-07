@@ -37,6 +37,22 @@ CLI AI coding and automation agent for Android Termux featuring a full-screen fr
 
 ---
 
+## Base URL Box (Copy Directly)
+
+```text
+https://api.groq.com/openai/v1/chat/completions
+```
+
+---
+
+## Default Model Box (Copy Directly)
+
+```text
+openai/gpt-oss-120b
+```
+
+---
+
 ## 1. Install Python & Git in Termux
 
 **Where to run:** `Termux Shell (~ $)`
@@ -80,46 +96,57 @@ python agent.py
 
 ---
 
-## 5. Set & Save Your API Key (Choose One Method)
+## 5. Set Your API Key & Complete Setup (What to Do After Entering Key)
 
-### Method 1: First-Time Interactive Setup Inside Termux
-**Where to run:** `Termux Shell (~ $)` (runs automatically on first launch or via `/setup`)
+### Step 5A: Enter API Key, Confirm Base URL & Model
+**Where to run:** `Termux Shell (~ $)` (runs automatically on first launch or when you run `/setup`)
 
 ```bash
 python agent.py
 ```
 
-When prompted in Termux:
-- **API Key:** paste `YOUR_API_KEY` (your own key)
-- **Base URL:** `https://api.groq.com/openai/v1/chat/completions`
-- **Model:** `openai/gpt-oss-120b`
+When the setup prompts appear in Termux:
+1. **API Key:** paste `YOUR_API_KEY` (your own Grok API key) and press **Enter**.
+2. **Base URL:** press **Enter** to keep the default URL, or copy and paste the Base URL from the box above:
 
-### Method 2: Set or Update Inside the Agent Prompt
+```text
+https://api.groq.com/openai/v1/chat/completions
+```
+
+3. **Model:** press **Enter** to keep the default model, or copy and paste the model from the box above:
+
+```text
+openai/gpt-oss-120b
+```
+
+After pressing **Enter** on **Model**, setup finishes and opens the **CODEX BD AI** screen with the `╰─❯` prompt.
+
+### Step 5B: Set or Update API Key Anytime Inside the Agent
 **Where to run:** `Inside CODEX BD AI (╰─❯)`
 
 ```text
 /key YOUR_API_KEY
 ```
 
-### Method 3: Save Permanently in ~/.bashrc
+### Step 5C: Save API Key & Base URL in ~/.bashrc
 **Where to run:** `Termux Shell (~ $)`
 
 ```bash
-echo 'export AGENT_BASE_URL="[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)" AGENT_MODEL="openai/gpt-oss-120b" AGENT_API_KEY="YOUR_API_KEY"' >> ~/.bashrc && source ~/.bashrc
+echo 'export AGENT_BASE_URL="https://api.groq.com/openai/v1/chat/completions" AGENT_MODEL="openai/gpt-oss-120b" AGENT_API_KEY="YOUR_API_KEY"' >> ~/.bashrc && source ~/.bashrc
 ```
 
 ---
 
-## 6. Useful Commands Inside CODEX BD AI
+## 6. Commands & Prompts After API Key Setup (Inside Agent)
 
 **Where to run:** `Inside CODEX BD AI (╰─❯)`
 
 ```text
-/model openai/gpt-oss-120b
+/setup
 ```
 
 ```text
-/setup
+/model openai/gpt-oss-120b
 ```
 
 ```text
@@ -128,6 +155,12 @@ echo 'export AGENT_BASE_URL="[https://api.groq.com/openai/v1/chat/completions](h
 
 ```text
 exit
+```
+
+Example task prompt to test right after setup (`Inside CODEX BD AI (╰─❯)`):
+
+```text
+List all files in the current directory
 ```
 
 ---
@@ -140,8 +173,8 @@ exit
 git init
 git branch -M main
 git add agent.py requirements.txt .gitignore README.md LICENSE
-git commit -m "feat: release CodexBD-AI CLI agent"
-git remote add origin [https://github.com/codex1971/CodexBD-AI.git](https://github.com/codex1971/CodexBD-AI.git)
+git commit -m "feat: release CODEX BD AI CLI agent"
+git remote add origin https://github.com/codex1971/CodexBD-AI.git
 git push -u origin main
 ```
 
